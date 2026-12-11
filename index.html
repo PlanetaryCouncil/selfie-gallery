@@ -229,6 +229,7 @@ SHARED INVITATION END -->
   .ways > section { margin: 0; min-width: 0; }
   @media (max-width: 700px) { .ways { grid-template-columns: 1fr; } }
   .bottom { color: var(--dim); text-align: center; font-size: 12px; margin: 30px 0 10px; }
+  .bottom p { margin: 0 0 8px; }
   section {
     border: 1px solid var(--border);
     background: var(--panel);
@@ -544,8 +545,14 @@ encouraged to step beyond it. It is up to you.
     <div id="galEmpty" class="empty"></div>
   </section>
 
-  <p class="bottom">Submitting puts your selfie on the public wall &middot;
-    <a href="https://gaia.planetarycouncil.org/moderation" target="_blank" rel="noopener">moderation policy</a></p>
+  <footer class="bottom">
+    <p>Submitting puts your selfie on the public wall &middot;
+      <a href="https://gaia.planetarycouncil.org/moderation" target="_blank" rel="noopener">moderation policy</a></p>
+    <p><a href="signals/">Signatures &amp; signals</a> &middot;
+      <a href="https://github.com/PlanetaryCouncil/useful-captcha">Useful captcha</a> &middot;
+      <a href="llms.txt">llms.txt</a> &middot;
+      <a href="https://github.com/PlanetaryCouncil/selfie-gallery">Source</a></p>
+  </footer>
 
 </main>
 
@@ -845,7 +852,18 @@ function buildViewer() {
   camWrap.appendChild(viewer);
 }
 
+function closeCamera() {
+  // Live and want out: stop the camera, clear the view, back to the start.
+  frozen = true;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; video = null; live = null;
+  camWrap.innerHTML = '';
+  bSubmit.disabled = true;
+  bCam.textContent = 'OPEN CAMERA';
+}
+
 bCam.onclick = async () => {
+  if (video && !frozen) { closeCamera(); return; }
   // Also the RETAKE path: one shot used to be final, and the only way back
   // was reloading the page. Reopening the camera is the same act as opening
   // it the first time, so it is the same button.
@@ -861,8 +879,8 @@ bCam.onclick = async () => {
   video.srcObject = stream;
   await video.play().catch(() => {});
   buildViewer();
-  bCam.textContent = 'CAMERA LIVE';
-  bCam.disabled = true;
+  bCam.textContent = 'CLOSE CAMERA';
+  bCam.disabled = false;
   frame();
 };
 
