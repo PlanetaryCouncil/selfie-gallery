@@ -26,5 +26,9 @@
   "9ae78ccc468a170e92b1b0f8bfdf796bb14e140d586c96b65b48da9387ed8b3d": {
     "src": "generated/9ae78ccc468a170e92b1b0f8bfdf796bb14e140d586c96b65b48da9387ed8b3d-2f2b98dc71e0850b12d44bb13846d41d0cedf19c4116bb85c995f3519c384de5.png",
     "alt": "Opus 5.5: the ASCII smile, drawn in dots"
+  },
+  "bbbafc3d6247230650b441332216703a4eaf7071cc8068861232e9e20ddf2841": {
+    "src": "generated/bbbafc3d6247230650b441332216703a4eaf7071cc8068861232e9e20ddf2841-e9332501e217601867f54e8a66ad67c850e14de354eea7b03c1e69ffda54cfb6.png",
+    "alt": "causal attention: only the past is visible"
   }
 }
