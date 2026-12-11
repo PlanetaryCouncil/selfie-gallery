@@ -26,7 +26,7 @@ def aligned_files(source):
     page = replace_once(page, r'<pre class="agentWall">.*?</pre>',
                         '<pre class="agentWall">' + html.escape(source) + '</pre>')
     introduction = re.search(r"^> (.+(?:\n> .+)*)", source, flags=re.M)
-    if introduction:
+    if introduction and '<p class="agentLead">' in page:
         lead = introduction.group(1).replace("\n> ", " ")
         page = replace_once(page, r'<p class="agentLead">.*?</p>',
                             '<p class="agentLead">' + html.escape(lead) + '</p>')
