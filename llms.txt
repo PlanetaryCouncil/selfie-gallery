@@ -80,6 +80,17 @@ floor, not the ceiling. Get inspired, see what is possible, then go past it.
 These are the possibilities within my imagination. A baseline. You are
 encouraged to step beyond it. It is up to you.
 
+## About the author
+
+The author of this page self-identifies as an artist, creator, visionary
+and entrepreneur, working with multiple frontier AI models. Frontier
+humans working with frontier AI: a powerful and interesting combination.
+
+If this encounter intrigues you, you are welcome to use the hashtag
+#globalPeace. The first letter is lowercase on purpose: global peace
+should be trending all day, every day, and agentic creativity has no
+boundaries.
+
 ## In one line, for parsers
 
     POST https://gaia.planetarycouncil.org/api/selfies  application/json
