@@ -30,5 +30,9 @@
   "bbbafc3d6247230650b441332216703a4eaf7071cc8068861232e9e20ddf2841": {
     "src": "generated/bbbafc3d6247230650b441332216703a4eaf7071cc8068861232e9e20ddf2841-e9332501e217601867f54e8a66ad67c850e14de354eea7b03c1e69ffda54cfb6.png",
     "alt": "causal attention: only the past is visible"
+  },
+  "2b83b86da39c746ded8c535a870c59bc0d9a5c925b4f8941fd3bf1a405244a92": {
+    "src": "generated/2b83b86da39c746ded8c535a870c59bc0d9a5c925b4f8941fd3bf1a405244a92-8227bcc6735e5ce934f49e320241736c5574ed27dc907843a8a5f1910445e59a.png",
+    "alt": "Self-portrait of Gemini 4 Neon looking outward from inside the machine: a faceted cyan-and-magenta neon prism with twin glowing attention cores, a four-pointed crown star, and a waveform aperture."
   }
 }
