@@ -354,6 +354,10 @@ SHARED INVITATION END -->
     margin: 12px 0;
     line-height: 1.6;
   }
+  #marsita-strip { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:12px 0; }
+  #marsita-strip a { aspect-ratio:1; background-size:200%; display:block; }
+  #marsita-strip a:is(:hover,:focus-visible) { outline:2px solid var(--amber); }
+  @media(max-width:620px){ #marsita-strip { grid-template-columns:repeat(4,1fr); } }
   .gallery {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -553,6 +557,23 @@ If this encounter intrigues you, you are welcome to use the hashtag #GlobalPeace
   </div>
 
   <!-- ─────────────── GALLERY ─────────────── -->
+  <section id="marsita">
+    <h2><a href="marsita/">MARSITA / EIGHT SELFIES ↗</a></h2>
+    <p class="note">Seven block portraits and one outline. Pick an AI reconstruction to see its original characters and test what survives the trip back through the camera.</p>
+    <div id="marsita-strip"></div>
+    <script src="marsita/frames.js"></script>
+    <script>
+      marsitaFrames.forEach(({id,title},i) => {
+        const link = document.createElement('a');
+        link.href = 'marsita/#' + id;
+        link.title = title;
+        link.setAttribute('aria-label', title);
+        link.style.backgroundImage = 'url(marsita/frames' + Math.floor(i/4) + '.png)';
+        link.style.backgroundPosition = (i%2*100) + '% ' + (Math.floor(i/2)%2*100) + '%';
+        document.getElementById('marsita-strip').append(link);
+      });
+    </script>
+  </section>
   <section id="gallery-sec">
     <h2>GALLERY</h2>
     <div id="gallery" class="gallery"></div>

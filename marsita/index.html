@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marsita / Eight selfies</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="../#marsita">← Selfie gallery</a><a href="../reconstructed-research/">The original experiment ↗</a></header>
+<main>
+<h1>Marsita <em>× 08</em></h1>
+<p>Eight selfies survived as text. How much of the person did they keep? Drag the divider to compare each source with one possible face. The photographs are AI interpretations.</p>
+<nav aria-label="Select a selfie"></nav>
+<p id="loading" role="status">Developing the contact sheet…</p>
+<article hidden>
+<div class="hero">
+<div>
+<div id="wipe"><canvas id="photo"></canvas><canvas id="before"></canvas><i></i><input type="range" aria-label="Reveal original grid" min="0" max="100" value="38"></div>
+<div class="bar"><span>Decoded grid</span><span>↔</span><span>AI candidate</span></div>
+</div>
+<div>
+<small id="number"></small><h2 id="title"></h2>
+<a id="original"></a>
+<p id="note"></p>
+<div id="scores" aria-live="polite"></div>
+<p id="caveat"></p>
+<div class="bar"><a id="prev">← Previous</a><a id="next">Next →</a></div>
+</div>
+</div>
+<section><small>Process / Select a step to enlarge</small><h2>Through the camera</h2>
+<div id="steps"></div>
+<div class="hero" id="detail"><div id="stage"></div><div><h3 id="step"></h3><p id="explanation"></p><a id="save">Save this step ↓</a></div></div>
+</section>
+<section><h3>What the model saw</h3>
+<p>We rendered the eight grids as two contact sheets. For each generation the model saw both sheets and recreated four frames together. We specified composition, lighting, gestures and the rabbit, leaving facial features open. The model could invent details or carry them from one frame to another.</p>
+<p>For testing we undo the mirror effect, then run each candidate through the gallery’s camera math. Scores compare characters in the same position across the entire frame, including the background. They measure agreement with the grid. They cannot establish identity.</p>
+<div class="bar"><a href="grid0.png">Input sheet 01 ↗</a><a href="grid1.png">Input sheet 02 ↗</a><a href="app.js">Method &amp; code ↗</a></div>
+</section></article></main>
+<script src="frames.js"></script><script src="app.js"></script></html>
