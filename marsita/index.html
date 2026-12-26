@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="style.css?v=2">
 <header><a href="../#marsita">← Selfie gallery</a><a href="../reconstructed-research/">The original experiment ↗</a></header>
 <main>
-<h1>Marsita <em>× 08</em></h1>
+<h1>Marsita selfies</h1>
 <p>Eight selfies survived as text. How much of the person did they keep? Drag the divider to compare each source with one possible face. The photographs are AI interpretations.</p>
 <a id="pure" href="code.html">Try the same selfie with code alone →</a> · <a href="#method">Read both prompts ↓</a> · <a href="#limitations">Limitations ↓</a>
 <nav aria-label="Select a selfie"></nav>
@@ -30,7 +30,7 @@
 </section>
 <section id="method"><h3>Two calls. Eight frames. No auditions.</h3>
 <p>I asked the image generator for two sheets of four photographs. I kept every frame in its original position. I scored them only after generation. I made no retries and selected no winners. Repeating the prompts could give different faces.</p>
-<p>The earlier <a href="../reconstructed-research/">four-face experiment</a> and <a href="../reconstructed-research/walkthrough.html">first portrait</a> were two separate calls. Neither supplied the photographs on this page.</p>
+<p>The <a href="../reconstructed-research/">four-face experiment</a> used a separate generation call.</p>
 <p>We rendered the eight grids as two contact sheets. For each generation the model saw both sheets and recreated four frames together. We specified composition, lighting, gestures and the rabbit, leaving facial features open. The model could invent details or carry them from one frame to another.</p>
 <p>The proposals already face the same way as the mirrored selfies. We run each candidate through the gallery’s camera math. Scores compare characters in the same position across the entire frame, including the background. They measure agreement with the grid. They cannot establish identity.</p>
 <details><summary>Exact prompt 01 · input sheets 01 then 02</summary>
@@ -51,5 +51,11 @@
 <p>The shared inputs are documented. I have no evidence that the image generator retained any additional context between calls. Changing the sheet order did not isolate that question.</p>
 <p><strong>The scores have limits.</strong> Background and blank cells count toward the raw score. The fitted score uses the original characters to correct the image. Neither measures facial likeness. We did no blind comparison with the original photographs.</p>
 <p>To test whether the faces converge independently, we would need repeated trials with one unnamed grid per call, the same neutral prompt and no shared references. We could then compare those results with the shared-sheet portraits in a blind review.</p>
+</section>
+<section id="rabbit-test">
+<h3>The white rabbit test</h3>
+<p>What happens if we leave the rabbit out of the prompt? Three separate requests each received the same text grid rendered in gray. No generated portrait was passed to another request. All three showed a rabbit on the shirt and a hand making an OK sign.</p>
+<p>We turned the results back into text. Before fitting, A matched 2,168 characters, B matched 1,962 and C matched 2,197 out of 3,200. The earlier group attempt matched 1,731. The prompt and framing changed too, so we cannot tell which change helped.</p>
+<details><summary>Read the exact prompt</summary><blockquote>Given only the attached 80 by 40 five-level brightness grid rendered square, reconstruct one possible original square monochrome webcam photograph of an adult. Preserve the exact composition, scale, pose and spatial brightness distribution, including deep shadows. Aim for a naturally detailed photographic frame whose downsampled luminance would reproduce the input. Infer ambiguous details from this grid alone. Fill the image edge to edge. No text, grid, pixelation, stylization, border or collage.</blockquote></details>
 </section></article></main>
-<script src="frames.js"></script><script src="camera.js"></script><script src="app.js?v=3"></script></html>
+<script src="frames.js"></script><script src="camera.js"></script><script src="app.js?v=4"></script></html>

@@ -58,17 +58,16 @@ function fit(raw){
 async function load(url){
  const img=new Image();img.src=url;await img.decode();return img;
 }
-Promise.all([load('candidates.png'),load('portrait.png')]).then(([sheet,old])=>{
+load('candidates.png').then(sheet=>{
  showGrid('#target',targetText);
- for(let i=0;i<5;i++){
-  const name='ABCD'[i]||'Earlier portrait';
-  const size=i===4?old.width:sheet.width/2;
+ for(let i=0;i<4;i++){
+  const name='ABCD'[i];
+  const size=sheet.width/2;
   const c=canvas(size);
-  c.getContext('2d').drawImage(i===4?old:sheet,i%2*size,i===4?0:Math.floor(i/2)*size,size,size,0,0,size,size);
+  c.getContext('2d').drawImage(sheet,i%2*size,Math.floor(i/2)*size,size,size,0,0,size,size);
   const prediction=encode(camera(c)),s=score(prediction);
   const row=$('tbody').insertRow();
   for(const value of [name,s.head+' / 567',s.total+' / 3,200'])row.insertCell().textContent=value;
-  if(i===4)continue;
   const btn=document.createElement('button');btn.append(c,name);$('nav').append(btn);
   btn.onclick=()=>{
    for(const el of $('nav').children)el.setAttribute('aria-pressed',el===btn);

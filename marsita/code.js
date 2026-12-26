@@ -57,7 +57,7 @@ function start(items){
     return {id,title,rows,edge,text,a};
   });
   function render(){
-    const item=records.find(r=>'#'+r.id===location.hash)||records[2];
+    const item=records.find(r=>'#'+r.id===location.hash)||records[0];
     const {text,rows,edge,title,id}=item;
     for(const r of records){
       if(r===item)r.a.setAttribute('aria-current','page');

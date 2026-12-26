@@ -77,10 +77,10 @@ function fitText(){
 window.addEventListener('resize',fitText);
 
 function render(){
-  const section = ['#method', '#limitations'].includes(location.hash);
+  const section = ['#method', '#limitations', '#rabbit-test'].includes(location.hash);
   if(section && $('#steps').children.length)return;
   const found=marsitaFrames.findIndex(f=>'#'+f.id===location.hash);
-  const i=found<0?2:found, {title,id,seed}=marsitaFrames[i];
+  const i=found<0?0:found, {title,id,seed}=marsitaFrames[i];
   const {art,who,unix}=entries[i];
   const lines=art.split('\n'),rows=lines.length,edge=id==='outline';
   const target=lines.map(line=>line.padEnd(80)).join('');

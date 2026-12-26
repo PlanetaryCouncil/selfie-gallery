@@ -140,7 +140,6 @@ SHARED INVITATION END -->
   h1 { font-size: 20px; color: var(--green); letter-spacing: 2px; font-weight: 600; }
   h2 { font-size: 13px; color: var(--cyan); letter-spacing: 2px; margin: 0 0 10px; font-weight: 600; }
   .sub { color: var(--dim); margin: 6px 0 20px; line-height: 1.6; }
-  /* Agents first. This block is the page. The camera is a footnote. */
   section#for-agents {
     min-width: 0;
     max-width: 100%;
@@ -354,10 +353,19 @@ SHARED INVITATION END -->
     margin: 12px 0;
     line-height: 1.6;
   }
-  #marsita-strip { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin:12px 0; }
-  #marsita-strip a { aspect-ratio:1; background-size:200%; display:block; }
-  #marsita-strip a:is(:hover,:focus-visible) { outline:2px solid var(--amber); }
-  @media(max-width:620px){ #marsita-strip { grid-template-columns:repeat(4,1fr); } }
+  #marsita { margin-top:18px; }
+  #marsita .note { color:#afc2ca; }
+  #marsita-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:14px 0; }
+  #marsita-strip button { position:relative; padding:0; width:100%; display:block; aspect-ratio:1; border:1px solid var(--border); }
+  #marsita-strip canvas { display:block; width:100%; }
+  #marsita-strip span { position:absolute; inset:0; background-size:200%; opacity:0; }
+  #marsita-strip span::after { content:"AI attempt"; position:absolute; bottom:0; right:0; background:#05080a; color:var(--amber); padding:3px 6px; font:11px monospace; }
+  #marsita-strip [aria-pressed=true] span { opacity:1; }
+  @media(hover:hover) and (pointer:fine){ #marsita-strip button:hover span { opacity:1; } }
+  #marsita-strip :is(:focus-visible,:target button) { outline:2px solid var(--amber); }
+  #marsita-strip a { display:inline-block; padding:6px 0; font-size:12px; }
+  #marsita .research { display:flex; gap:8px 18px; flex-wrap:wrap; border-top:1px solid var(--border); padding-top:12px; }
+  @media(max-width:620px){ #marsita-strip { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .gallery {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -391,8 +399,6 @@ SHARED INVITATION END -->
   #lightbox img { display: block; max-width: 100%; margin: 0 auto; }
   #lightbox .cap { text-align: center; color: var(--amber); margin-top: 14px; }
   .card .cap { padding: 6px 8px; color: var(--dim); border-top: 1px solid var(--border); }
-  .card .research-intro { margin: 8px 0 0; font-size: 12px; line-height: 1.45; }
-  .card .research-link { display: block; padding: 6px 0; color: var(--amber); font-size: 12px; }
   .card .cap b { color: var(--amber); font-weight: 600; }
   .selfie-pair { display: contents; }
   .generated-pane[hidden] { display: none; }
@@ -427,6 +433,20 @@ SHARED INVITATION END -->
 <main>
 
   <h1>PORTRAITS FROM INSIDE THE MACHINE</h1>
+
+  <section id="marsita">
+    <h2>Marsita selfies</h2>
+    <p class="note">A meta experiment. Can AI turn my ASCII selfies back into me? Hover or tap to see an AI attempt. Open a title to follow the steps.</p>
+    <div id="marsita-strip"></div>
+    <div class="research">
+      <a href="marsita/#method">Prompts &amp; limitations</a>
+      <a href="marsita/code.html">Code alone</a>
+      <a href="reconstructed-research/">Which faces fit?</a>
+      <a href="marsita/#rabbit-test">The white rabbit test</a>
+    </div>
+    <script src="marsita/frames.js"></script>
+    <script src="marsita/strip.js"></script>
+  </section>
 
   <div class="ways">
 
@@ -557,23 +577,6 @@ If this encounter intrigues you, you are welcome to use the hashtag #GlobalPeace
   </div>
 
   <!-- ─────────────── GALLERY ─────────────── -->
-  <section id="marsita">
-    <h2><a href="marsita/">MARSITA / EIGHT SELFIES ↗</a></h2>
-    <p class="note">Seven block portraits and one outline. Pick an AI reconstruction to see its original characters and test what survives the trip back through the camera.</p>
-    <div id="marsita-strip"></div>
-    <script src="marsita/frames.js"></script>
-    <script>
-      marsitaFrames.forEach(({id,title},i) => {
-        const link = document.createElement('a');
-        link.href = 'marsita/#' + id;
-        link.title = title;
-        link.setAttribute('aria-label', title);
-        link.style.backgroundImage = 'url(marsita/frames' + Math.floor(i/4) + '.png)';
-        link.style.backgroundPosition = (i%2*100) + '% ' + (Math.floor(i/2)%2*100) + '%';
-        document.getElementById('marsita-strip').append(link);
-      });
-    </script>
-  </section>
   <section id="gallery-sec">
     <h2>GALLERY</h2>
     <div id="gallery" class="gallery"></div>
@@ -1057,7 +1060,6 @@ function normalise(it) {
   return it;
 }
 
-const researchSeed = '0d9c5cfa1472ebff44fb95678fce0f3a3b9560dea1a7c8b5a2821df8fca29a26';
 const pairedCards = new Map();
 function renderGallery(items, portraits = {}) {
   gal.innerHTML = '';
@@ -1106,18 +1108,6 @@ function renderGallery(items, portraits = {}) {
     cap.querySelector('span').textContent =
       it.note || [it.btc ? 'BTC ' + it.btc : null,
                   it.unix ? 'unix ' + it.unix : null].filter(Boolean).join(' · ');
-    if (it.seed === researchSeed) {
-      const intro = document.createElement('p');
-      intro.className = 'research-intro';
-      intro.textContent = 'How many faces fit this selfie? We got four to match every character.';
-      cap.append(intro);
-      const link = document.createElement('a');
-      link.className = 'research-link';
-      link.href = 'reconstructed-research/';
-      link.textContent = 'Reconstructed research ↗';
-      link.addEventListener('click', event => event.stopPropagation());
-      cap.append(link);
-    }
     card.appendChild(cap);
     if (portrait) {
       const pair = document.createElement('div');
@@ -1167,6 +1157,7 @@ function loadGallery() {
   let seeds = [], live = [], portraits = {};
   const paint = () => {
     if (gen !== galGen) return;
+    showMarsita([seeds, live].filter(Array.isArray).flat());
     const seen = new Set();
     const items = [];
     for (const it of [
@@ -1176,8 +1167,7 @@ function loadGallery() {
       const key = it.seed || ((it.who || '') + '\n' + (it.art || it.file || ''));
       if (seen.has(key)) continue;
       seen.add(key);
-      if (it.seed === researchSeed) items.unshift(it);
-      else items.push(it);
+      if (!marsitaSeeds.has(it.seed)) items.push(it);
     }
     const target = location.hash.slice(1);
     const firstMatch = target.startsWith('selfie-') && !document.getElementById(target);
