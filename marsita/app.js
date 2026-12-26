@@ -77,7 +77,8 @@ function fitText(){
 window.addEventListener('resize',fitText);
 
 function render(){
-  if(location.hash==="#method" && $("#steps").children.length)return;
+  const section = ['#method', '#limitations'].includes(location.hash);
+  if(section && $('#steps').children.length)return;
   const found=marsitaFrames.findIndex(f=>'#'+f.id===location.hash);
   const i=found<0?2:found, {title,id,seed}=marsitaFrames[i];
   const {art,who,unix}=entries[i];
@@ -148,6 +149,7 @@ function render(){
     else a.removeAttribute('aria-current');
   }
   showSteps(steps,art,id);
+  if(section) $(location.hash).scrollIntoView();
 }
 
 async function start(){

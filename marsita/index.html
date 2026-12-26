@@ -6,7 +6,7 @@
 <main>
 <h1>Marsita <em>× 08</em></h1>
 <p>Eight selfies survived as text. How much of the person did they keep? Drag the divider to compare each source with one possible face. The photographs are AI interpretations.</p>
-<a id="pure" href="code.html">Try the same selfie with code alone →</a> · <a href="#method">Read both prompts ↓</a>
+<a id="pure" href="code.html">Try the same selfie with code alone →</a> · <a href="#method">Read both prompts ↓</a> · <a href="#limitations">Limitations ↓</a>
 <nav aria-label="Select a selfie"></nav>
 <p id="loading" role="status">Developing the contact sheet…</p>
 <article hidden>
@@ -43,5 +43,13 @@
 <p>The first score tests the raw proposal. For block portraits, code then shifts each patch into the known brightness band and checks the result again. This second score tests whether the correction worked. It tells us nothing about the accuracy of the invented features. For the outline we only compare strokes.</p>
 <p><a href="code.html">Remove the image generator entirely →</a> The alternative uses local brightness averaging with fixed constraints. You can compare its output with the photographic guess.</p>
 <div class="bar"><a href="grid0.png">Input sheet 01 ↗</a><a href="grid1.png">Input sheet 02 ↗</a><a href="app.js">Method &amp; code ↗</a></div>
+</section>
+<section id="limitations">
+<h3>Limitations · What crossed between portraits?</h3>
+<p><strong>The eight portraits were not independent trials.</strong> Both calls received all eight selfies, with the two sheets in reverse order for the second call. Each call produced four portraits together. I told the model they showed the same person. Similar faces could reflect those instructions or details borrowed from another frame.</p>
+<p><strong>I supplied clues.</strong> By the time I wrote the prompts, I had seen earlier reconstructions and discussed them with Marsita. I named the bus, lamp, hand gestures and white rabbit. The rabbit is a useful example. Its appearance in the new portrait cannot count as independent recognition.</p>
+<p>The shared inputs are documented. I have no evidence that the image generator retained any additional context between calls. Changing the sheet order did not isolate that question.</p>
+<p><strong>The scores have limits.</strong> Background and blank cells count toward the raw score. The fitted score uses the original characters to correct the image. Neither measures facial likeness. We did no blind comparison with the original photographs.</p>
+<p>To test whether the faces converge independently, we would need repeated trials with one unnamed grid per call, the same neutral prompt and no shared references. We could then compare those results with the shared-sheet portraits in a blind review.</p>
 </section></article></main>
-<script src="frames.js"></script><script src="camera.js"></script><script src="app.js?v=2"></script></html>
+<script src="frames.js"></script><script src="camera.js"></script><script src="app.js?v=3"></script></html>
