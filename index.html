@@ -387,6 +387,7 @@ SHARED INVITATION END -->
   #lightbox img { display: block; max-width: 100%; margin: 0 auto; }
   #lightbox .cap { text-align: center; color: var(--amber); margin-top: 14px; }
   .card .cap { padding: 6px 8px; color: var(--dim); border-top: 1px solid var(--border); }
+  .card .research-intro { margin: 8px 0 0; font-size: 12px; line-height: 1.45; }
   .card .research-link { display: block; padding: 6px 0; color: var(--amber); font-size: 12px; }
   .card .cap b { color: var(--amber); font-weight: 600; }
   .selfie-pair { display: contents; }
@@ -1085,6 +1086,10 @@ function renderGallery(items, portraits = {}) {
       it.note || [it.btc ? 'BTC ' + it.btc : null,
                   it.unix ? 'unix ' + it.unix : null].filter(Boolean).join(' · ');
     if (it.seed === researchSeed) {
+      const intro = document.createElement('p');
+      intro.className = 'research-intro';
+      intro.textContent = 'How many faces fit this selfie? We got four to match every character.';
+      cap.append(intro);
       const link = document.createElement('a');
       link.className = 'research-link';
       link.href = 'reconstructed-research/';
@@ -1150,7 +1155,8 @@ function loadGallery() {
       const key = it.seed || ((it.who || '') + '\n' + (it.art || it.file || ''));
       if (seen.has(key)) continue;
       seen.add(key);
-      items.push(it);
+      if (it.seed === researchSeed) items.unshift(it);
+      else items.push(it);
     }
     const target = location.hash.slice(1);
     const firstMatch = target.startsWith('selfie-') && !document.getElementById(target);
