@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which faces fit? / Marsita</title>
+<style>
+body{background:#121310;color:#eeeade;font:17px/1.55 system-ui;max-width:1100px;margin:auto;padding:28px 5% 80px}
+a,b,small,strong{color:#d6ff61}h1{font:normal clamp(42px,7vw,86px)/1 Georgia;margin:30px 0 16px}p{max-width:72ch;color:#cccac3}
+nav,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}button{font:inherit;color:inherit;background:none;border:1px solid #555;padding:6px;cursor:pointer}button[aria-pressed=true],button:hover{border-color:#d6ff61;color:#d6ff61}
+canvas{width:100%;display:block}figure{margin:0;min-width:0}figcaption,small{font:13px/1.6 monospace}figcaption{margin-bottom:6px}
+section{border-top:1px solid #484842;margin-top:32px;padding-top:20px}
+table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:10px 4px;border-bottom:1px solid #383833}td:first-child,th:first-child{text-align:left}
+#result{font-size:20px}.pixel{image-rendering:pixelated}nav canvas{margin-bottom:6px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}nav{gap:5px}table{font-size:13px}button{padding:3px}}
+</style>
+<a href="../#selfie-0d9c5cfa1472ebff44fb95678fce0f3a3b9560dea1a7c8b5a2821df8fca29a26">← Original ASCII selfie</a>
+<p><small>RECONSTRUCTED RESEARCH &nbsp; / &nbsp; <time datetime="2026-12-26">26th December 2026</time></small></p>
+<h1>Which faces fit?</h1>
+<small>MARSITA THE ULTRA / 80 × 40 / FIVE BRIGHTNESS BANDS</small>
+<p>Four different synthetic faces produced the same 3,200 characters after I adjusted the brightness of each patch. None matched before that adjustment. The grid alone cannot tell us which face was in front of the camera.</p>
+<p><a href="walkthrough.html">See the seven selfies, the first portrait and the prompt that shaped it →</a></p>
+<p>Pick a candidate to run the test in your browser using the gallery’s camera code.</p>
+<nav aria-label="Choose candidate"></nav>
+<section><h2>Before fitting</h2>
+<p>Four synthetic faces based on the reference sheet, plus the earlier portrait. No facial traits were specified for A–D. The brief did specify framing, shadows, the hand and the rabbit. Each score counts identical characters in the same position.</p>
+<table><thead><tr><th>Input</th><th>Head region</th><th>Entire frame</th></tr></thead><tbody></tbody></table>
+<p>The head region covers columns 27–53 and rows 1–21 (counting from one). It includes some background. A match can be as simple as two shadows falling in the same band. These scores measure image agreement, not identity.</p></section>
+<section><h2>After fitting</h2>
+<div class="grid"><figure><figcaption>01 / Original grid</figcaption><canvas id="target" class="pixel"></canvas></figure>
+<figure><figcaption>02 / Raw prediction</figcaption><canvas id="prediction" class="pixel"></canvas></figure>
+<figure><figcaption>03 / Fitted image</figcaption><canvas id="fitted"></canvas></figure>
+<figure><figcaption>04 / Re-encoded</figcaption><canvas id="check" class="pixel"></canvas></figure></div>
+<p id="result" aria-live="polite"></p>
+<a id="download" download="camera-input.png">Save fitted camera input (unmirrored)</a>
+<p>The fit deliberately uses the answer. It demonstrates how much can change inside each brightness band. It gives no extra evidence that a candidate resembles the person in the photo.</p>
+<h2>How the test works</h2>
+<p>The camera mirrors and shrinks the frame, then stretches the darkest and lightest samples to 0 and 1. Spaces cover the bottom fifth. The next three blocks cover successive fifths, and █ covers the top fifth. The exact brightness within each band is lost.</p>
+<p>For the raw test I flip the pictures back to camera orientation before encoding. For the fit I start with a 640 × 640 grayscale frame. Each 8 × 16 patch gets a brightness correction based on the target character. I preserve variation within the patch, constrain its range, and reserve one dark and one bright patch to anchor contrast. I then feed the resulting camera image through the same encoder and count matches again.</p>
+<p>The block edges are a consequence of the fitting method. These are constructed examples, not recovered photographs. The test concerns one selfie. The other five references informed image generation only.</p>
+<a href="https://github.com/PlanetaryCouncil/selfie-gallery/blob/9ddd6a7548e972e224b02c32284ede75a41d0434/index.html">Source revision</a> · <a href="encoder.js">Historical gallery encoder</a> · <a href="inverse.js">Fitting and scoring code</a> · <a href="candidates.png">Raw proposals</a>
+</section>
+<script src="sources.js"></script><script src="encoder.js"></script><script src="inverse.js"></script></html>

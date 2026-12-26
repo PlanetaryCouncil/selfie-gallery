@@ -387,6 +387,7 @@ SHARED INVITATION END -->
   #lightbox img { display: block; max-width: 100%; margin: 0 auto; }
   #lightbox .cap { text-align: center; color: var(--amber); margin-top: 14px; }
   .card .cap { padding: 6px 8px; color: var(--dim); border-top: 1px solid var(--border); }
+  .card .research-link { display: block; padding: 6px 0; color: var(--amber); font-size: 12px; }
   .card .cap b { color: var(--amber); font-weight: 600; }
   .selfie-pair { display: contents; }
   .generated-pane[hidden] { display: none; }
@@ -1034,6 +1035,7 @@ function normalise(it) {
   return it;
 }
 
+const researchSeed = '0d9c5cfa1472ebff44fb95678fce0f3a3b9560dea1a7c8b5a2821df8fca29a26';
 const pairedCards = new Map();
 function renderGallery(items, portraits = {}) {
   gal.innerHTML = '';
@@ -1082,6 +1084,14 @@ function renderGallery(items, portraits = {}) {
     cap.querySelector('span').textContent =
       it.note || [it.btc ? 'BTC ' + it.btc : null,
                   it.unix ? 'unix ' + it.unix : null].filter(Boolean).join(' · ');
+    if (it.seed === researchSeed) {
+      const link = document.createElement('a');
+      link.className = 'research-link';
+      link.href = 'reconstructed-research/';
+      link.textContent = 'Reconstructed research ↗';
+      link.addEventListener('click', event => event.stopPropagation());
+      cap.append(link);
+    }
     card.appendChild(cap);
     if (portrait) {
       const pair = document.createElement('div');
@@ -1110,6 +1120,7 @@ function renderGallery(items, portraits = {}) {
       });
       pairedCards.set(it.seed, pair); gal.appendChild(pair);
     } else {
+      if (it.seed) card.id = 'selfie-' + it.seed;
       gal.appendChild(card);
     }
   }
@@ -1141,7 +1152,10 @@ function loadGallery() {
       seen.add(key);
       items.push(it);
     }
+    const target = location.hash.slice(1);
+    const firstMatch = target.startsWith('selfie-') && !document.getElementById(target);
     renderGallery(items, portraits);
+    if (firstMatch) document.getElementById(target)?.scrollIntoView({block: 'center'});
   };
   // Seeds first so the board hanging on Tailscale cannot blank the gallery.
   fetch('gallery/manifest.json', { cache: 'no-store' })

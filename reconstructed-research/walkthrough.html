@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marsita / From ASCII to portrait</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#121310;color:#f4f1e7;font:17px/1.55 system-ui,sans-serif;max-width:1220px;padding:0 5% 72px;--lime:#d6ff61;--line:#393b34}a{color:inherit;text-underline-offset:4px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:24px 0}header,small,.meta,footer,button{font:12px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+small,b,summary{color:var(--lime)}section{padding:60px 0;border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:6%;align-items:center}
+h1,h2{line-height:1.02;letter-spacing:-.055em;margin:18px 0;font-weight:570;text-wrap:balance}h1{font-size:clamp(54px,7vw,99px)}h2{font-size:clamp(36px,4.5vw,66px)}
+em{font-family:Georgia,serif;font-weight:400;color:var(--lime)}p{color:#c5c7bd;max-width:64ch}img,canvas{display:block;width:100%;height:auto}figure{margin:0;min-width:0}
+#wipe{position:relative;--pos:44%;overflow:hidden}#wipe canvas,#wipe input,#wipe i{position:absolute;inset:0}#wipe canvas{clip-path:inset(0 calc(100% - var(--pos)) 0 0);image-rendering:pixelated}#wipe i{left:var(--pos);width:2px;background:var(--lime);pointer-events:none}#wipe i:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--lime);color:#141510;border-radius:100%;padding:5px 11px;font:22px system-ui}
+#wipe input{opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize}#wipe:focus-within{outline:2px solid var(--lime)}
+.meta{margin-top:12px;color:#bdc0b4}button{background:transparent;color:inherit;border:1px solid #626358;padding:9px 13px;cursor:pointer;border-radius:4px}button:hover,button[aria-pressed=true]{color:var(--lime);border-color:var(--lime)}
+#gallery{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:32px 0}#gallery button{padding:5px;text-align:left;font-size:11px}#gallery canvas{margin-bottom:6px;image-rendering:pixelated}
+#inspect{background:#070806;position:relative}#raw{margin:0;white-space:pre;font-family:monospace;color:#f5f5f5;overflow:auto}#inspect canvas{image-rendering:pixelated}
+h3{font-size:26px;line-height:1.2;margin:14px 0}.scale{display:flex;gap:5px;margin:22px 0}.scale span{flex:1;text-align:center;padding:15px 0;font:16px monospace}
+details{border:1px solid var(--line);padding:18px;margin-top:24px}summary{cursor:pointer}blockquote{margin:18px 0 0;font:15px/1.65 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+footer{border-top:1px solid var(--line)}[hidden]{display:none!important}
+@media(max-width:800px){.split{grid-template-columns:100%;gap:28px}#gallery{grid-template-columns:repeat(4,1fr)}section{padding:36px 0}header,footer,.meta{font-size:11px}}
+</style>
+<header><a href="./">Test the reconstruction →</a><b>░▒▓█ &nbsp; Marsita / 01</b><a href="#inputs">Explore the inputs ↓</a></header>
+<main>
+<section class="split">
+<div><small>Portrait experiment &nbsp; / &nbsp; 26th December 2026</small>
+<h1>Five shades<br>of <em>Marsita.</em></h1>
+<p>How much of a face survives a trip through a text box? I took six block-character selfies and asked an image generator to imagine the person behind them.</p>
+<p>Drag across the portrait to see where the evidence runs out. The left side is the decoded reference. The right side is the generator’s guess.</p>
+<a href="portrait.png">Open the full portrait ↗</a></div>
+<figure><div id="wipe"><img width="1254" height="1254" src="portrait.png" alt="Imagined portrait of a grinning Marsita making an OK sign"><canvas id="before" aria-label="Decoded Marsita the Ultra"></canvas><i></i><input id="slider" type="range" value="44" aria-label="Percentage of decoded reference visible"></div>
+<div class="row meta"><span>80 × 40 cells</span><span>Drag ↔</span><span>1,254 × 1,254 px</span></div></figure>
+</section>
+<section id="inputs"><small>01 / Gallery originals</small><h2>Seven selfies. Six made the cut.</h2>
+<p>Choose a frame to inspect its original characters. The first six went into the reference sheet in this order. I found the seventh in the gallery too, but left it out of the generation.</p>
+<div id="gallery"></div>
+<div class="split">
+<figure><div id="inspect"><pre id="raw" aria-label="Original gallery text"></pre><canvas id="decoded" hidden></canvas></div>
+<div class="row meta"><button id="original" aria-pressed="true">Original text</button><button id="pixels" aria-pressed="false">Decoded pixels</button></div></figure>
+<div><small id="role"></small><h3 id="name"></h3><a id="source">View gallery entry ↗</a>
+<p id="size"></p>
+<small>02 / The brightness key</small>
+<div class="scale" aria-label="Grayscale values"></div>
+<p>Each character stands for one brightness value. I replaced spaces with black and progressively denser blocks with lighter grays. The brightest block landed at 252 out of 255.</p>
+<p>For each square I repeated every column four times, then sampled rows from top to bottom until the image was 320 pixels tall. No smoothing or face enhancement.</p>
+<details><summary>See the live decoder</summary><blockquote id="code"></blockquote></details></div>
+</div></section>
+<section class="split"><div><small>03 / The actual image input</small><h2>One face led the way.</h2>
+<p>I sent this single 960 × 640 sheet to the image generator. I picked <b>Marsita the Ultra</b> at bottom left for the grin and the OK sign. I asked for the other five to act as hints. There was no averaging of facial features.</p>
+<a href="sheet.png">Open the original reference sheet ↗</a></div><figure><img width="960" height="640" src="sheet.png" alt="Six grayscale references, Marsita the Ultra at bottom left"><div class="meta">↖ Bottom left · primary reference</div></figure></section>
+<section><small>04 / The human I imagined</small><h2>Where the caricature crept in.</h2>
+<div class="split"><div><h3>What I could see</h3><p>A raised hand, a broad grin, a dark area around the mouth and chin, a light jacket over a dark shirt. Even the outline of the head changes between frames.</p></div>
+<div><h3>What I supplied</h3><p>I explicitly asked for a high forehead, a strong nose, a huge grin and a wide-angle webcam perspective. Those choices could exaggerate the result. I also guessed at age, complexion, hair and room lighting.</p></div></div>
+<details open><summary>Exact prompt sent with the sheet</summary><blockquote>Reverse engineer a single richly detailed photorealistic color portrait from this reference contact sheet of 5-tone ASCII webcam selfies. Base the image very specifically on the BOTTOM LEFT tile, using the others only as hints. Make one square image full bleed, a plausible candid photograph of that person as if we could see the original before it became ASCII. Match the distinctive tall slightly narrow head, very high forehead with shaved or bald crown, close cropped sides, slim face, ears, strong nose, dark lively eyes and dark moustache and short dark beard fuller at the chin, huge toothy mischievous delighted grin of the adult man in his early 40s. Light warm complexion, laugh lines, individual beard hairs. He is looking straight at the webcam. On the viewer's left his raised hand is making an OK gesture, a ring of thumb and index with three fingers extended, correct natural anatomy. Black crewneck t-shirt, open light stone jacket. Casual close wide-angle laptop webcam perspective, a softly blurred real apartment with warm daylight, pale ceiling, dark doorframe to the right and a bright window behind him, gentle reflected screen light on his face. Capture the infectious energy of a hilarious private joke. Preserve human quirks and natural asymmetry, subtle film grain. No text, no grid, no graphics, no ASCII overlay, no additional people.</blockquote></details>
+<p>The generator returned one finished image. There were no intermediate renders to inspect. The slider above simply reveals the two images side by side.</p><a href="#wipe">Compare again ↑</a></section>
+</main><footer><a href="https://planetarycouncil.github.io/selfie-gallery/">Planetary Council / Selfie Gallery ↗</a><a href="sources.js">Seven source records</a></footer>
+<script src="sources.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function decode(art,canvas){
+  const rows=art.trimEnd().split('\n');
+  canvas.width=canvas.height=320;
+  const ctx=canvas.getContext('2d');
+  const image=ctx.createImageData(320,320);
+  for(let y=0;y<320;y++){
+    const row=rows[Math.floor(y*rows.length/320)];
+    for(let x=0;x<320;x++){
+      const glyph=row[Math.floor(x/4)]||' ';
+      const v=' ░▒▓█'.indexOf(glyph)*63;
+      image.data.set([v,v,v,255],4*(320*y+x));
+    }
+  }
+  ctx.putImageData(image,0,0);
+}
+$('code').textContent=decode.toString();
+decode(sources[3].art,$('before'));
+$('slider').oninput=e=>$('wipe').style.setProperty('--pos',e.target.value+'%');
+for(const [i,g] of [...' ░▒▓█'].entries()){
+ const span=document.createElement('span'),v=i*63;
+ span.style.background='rgb('+[v,v,v]+')';
+ span.style.color=i<2?'white':'black';
+ span.innerText=(i?g:'space')+'\n'+v;
+ document.querySelector('.scale').append(span);
+}
+function fit(){
+ const width=$('inspect').clientWidth;
+ const ctx=document.createElement('canvas').getContext('2d');
+ ctx.font='100px monospace';
+ $('raw').style.fontSize=width*100/(80*ctx.measureText('█').width+70)+'px';
+ $('raw').style.lineHeight=width/40+'px';
+}
+new ResizeObserver(fit).observe($('inspect'));
+function toggle(show){
+ $('raw').hidden=show;$('decoded').hidden=!show;
+ $('original').setAttribute('aria-pressed',!show);
+ $('pixels').setAttribute('aria-pressed',show);
+ fit();
+}
+$('original').onclick=()=>toggle(false);
+$('pixels').onclick=()=>toggle(true);
+sources.forEach(({who,art,seed},i)=>{
+ const btn=document.createElement('button'),thumb=document.createElement('canvas');
+ decode(art,thumb);
+ btn.append(thumb,'0'+(i+1)+(i===3?' · Lead':i===6?' · Out':''));
+ btn.title=who;btn.setAttribute('aria-label',who);
+ $('gallery').append(btn);
+ btn.onclick=()=>{
+  for(const el of $('gallery').children) el.setAttribute('aria-pressed',el===btn);
+  $('name').textContent=who;
+  $('role').textContent=i===3?'Primary reference':i===6?'Unused · preview only':'Supporting reference';
+  $('source').href='https://planetarycouncil.github.io/selfie-gallery/#selfie-'+seed;
+  $('raw').textContent=art;decode(art,$('decoded'));
+  const n=art.trimEnd().split('\n').length;
+  $('size').textContent='80 columns × '+art.split('\n').length+' rows. '+(i===0?'Trimming the trailing spaces removed ten blank rows. ':'')+(n===30?'The 30 remaining rows stretch vertically to fill a square.':'Each character becomes a 4 × 8 pixel rectangle.');
+  fit();
+ };
+});
+$('gallery').children[3].click();
+</script></html>
