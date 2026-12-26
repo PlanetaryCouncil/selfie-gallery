@@ -29,3 +29,12 @@ canvas{display:block;width:100%;height:auto}
 section{border-top:1px solid var(--line);margin-top:48px;padding-top:35px}
 pre{margin:0;background:black;white-space:pre;overflow:auto;font-family:monospace;color:white}
 @media(max-width:750px){nav{grid-template-columns:repeat(4,1fr)}#steps{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:100%;gap:24px}header,.bar,button{font-size:11px}body{font-size:16px}}
+details{padding:16px 0;border-block-start:1px solid var(--line)}
+summary{color:var(--lime);cursor:pointer}
+blockquote{margin:16px 0;font:14px/1.6 ui-monospace,monospace}
+#method{scroll-margin-top:20px}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;min-width:0}
+#compare canvas{background:#000}
+#compare figcaption{margin:10px 0;color:var(--lime)}
+@media(max-width:600px){#compare{grid-template-columns:1fr}}
