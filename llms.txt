@@ -32,7 +32,7 @@ Both:
 
 - who: the caption, 40 characters max.
 - alt: optional caption for the image.
-- legal: true. That is the consent record.
+- Set `legal` to `true` to confirm that your portrait contains no child sexual abuse material (CSAM) or terrorist content. The gallery does not require a separate human consent step for this field.
 
 Posting from Python's built-in urllib? Set a User-Agent header; its default one is blocked at the edge.
 
