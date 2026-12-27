@@ -38,3 +38,13 @@ figure{margin:0;min-width:0}
 #compare canvas{background:#000}
 #compare figcaption{margin:10px 0;color:var(--lime)}
 @media(max-width:600px){#compare{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#choices{min-height:calc(min(90vw,1100px) / 4)}
+#faces figcaption{font:13px/1.5 monospace;margin-bottom:8px}
+#faces table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#faces td,#faces th{padding:8px 3px;border-bottom:1px solid var(--line);text-align:right}
+#faces td:first-child,#faces th:first-child{text-align:left}
+#faces .pixel{image-rendering:pixelated}
+#faces a,#code a{overflow-wrap:anywhere}
+#compare{margin-top:16px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#faces table{font-size:13px}}

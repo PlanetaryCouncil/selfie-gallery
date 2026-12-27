@@ -77,9 +77,15 @@ function fitText(){
 window.addEventListener('resize',fitText);
 
 function render(){
-  const section = ['#method', '#limitations', '#rabbit-test'].includes(location.hash);
-  if(section && $('#steps').children.length)return;
-  const found=marsitaFrames.findIndex(f=>'#'+f.id===location.hash);
+  const anchor = location.hash.slice(1);
+  const section = anchor && document.getElementById(anchor);
+  if(section && $('#steps').children.length) {
+    const frame=$('nav a[aria-current]').hash.slice(1);
+    history.replaceState(null,'','?frame='+frame+location.hash);
+    return;
+  }
+  const selected = section ? new URLSearchParams(location.search).get('frame') : anchor;
+  const found=marsitaFrames.findIndex(f=>f.id===selected);
   const i=found<0?0:found, {title,id,seed}=marsitaFrames[i];
   const {art,who,unix}=entries[i];
   const lines=visibleRows(id,art),rows=lines.length,edge=id==='outline';
@@ -127,7 +133,7 @@ function render(){
   }
   $('#number').textContent='0'+(i+1)+' / 08   ·   80 × '+rows+'   ·   '+new Date(unix*1000).toISOString().slice(0,10);
   $('#title').textContent=title;
-  $('#pure').href='code.html#'+id;
+  renderDrawing({text:target,rows,edge,title,id});
   $('#original').textContent=who+' · Original text ↓';
   $('#original').href='data:text/plain;charset=utf-8,'+encodeURIComponent(art);
   $('#original').download=id+'.txt';
@@ -148,7 +154,8 @@ function render(){
     else a.removeAttribute('aria-current');
   }
   showSteps(steps,art,id);
-  if(section) $(location.hash).scrollIntoView();
+  if(section) section.scrollIntoView();
+  else if(found>=0) $('#portraits').scrollIntoView();
 }
 
 async function start(){

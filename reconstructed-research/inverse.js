@@ -1,3 +1,4 @@
+(() => {
 // encoder.js is from PlanetaryCouncil/selfie-gallery index.html at 9ddd6a7548e972e224b02c32284ede75a41d0434
 const targetText=sources[3].art;
 const cells=s=>s.replaceAll('\n','');
@@ -58,7 +59,7 @@ function fit(raw){
 async function load(url){
  const img=new Image();img.src=url;await img.decode();return img;
 }
-load('candidates.png').then(sheet=>{
+load('../reconstructed-research/candidates.png').then(sheet=>{
  showGrid('#target',targetText);
  for(let i=0;i<4;i++){
   const name='ABCD'[i];
@@ -68,9 +69,9 @@ load('candidates.png').then(sheet=>{
   const prediction=encode(camera(c)),s=score(prediction);
   const row=$('tbody').insertRow();
   for(const value of [name,s.head+' / 567',s.total+' / 3,200'])row.insertCell().textContent=value;
-  const btn=document.createElement('button');btn.append(c,name);$('nav').append(btn);
+  const btn=document.createElement('button');btn.append(c,name);$('#choices').append(btn);
   btn.onclick=()=>{
-   for(const el of $('nav').children)el.setAttribute('aria-pressed',el===btn);
+   for(const el of $('#choices').children)el.setAttribute('aria-pressed',el===btn);
    const fitted=fit(c),input=camera(fitted),out=encode(input);
    showGrid('#prediction',prediction);showGrid('#check',out);
    fitted.id='fitted';$('#fitted').replaceWith(fitted);
@@ -78,5 +79,6 @@ load('candidates.png').then(sheet=>{
    $('#download').href=input.toDataURL();
   };
  }
- $('nav button').click();
+ $('#choices button').click();
 });
+})();

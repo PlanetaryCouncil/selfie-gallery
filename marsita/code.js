@@ -46,24 +46,7 @@ function trace(text,rows){
   return c;
 }
 
-function start(items){
-  const records=marsitaFrames.map(({id,title,seed})=>{
-    const {art}=items.find(item=>item.seed===seed);
-    const lines=visibleRows(id,art),rows=lines.length,edge=id==='outline';
-    const text=lines.map(line=>line.padEnd(80)).join('');
-    const grid=drawGrid(text,rows,edge),a=document.createElement('a');
-    a.href='#'+id;a.title=title;a.setAttribute('aria-label',title);
-    a.append(grid);$('nav').append(a);
-    return {id,title,rows,edge,text,a};
-  });
-  function render(){
-    const item=records.find(r=>'#'+r.id===location.hash)||records[0];
-    const {text,rows,edge,title,id}=item;
-    for(const r of records){
-      if(r===item)r.a.setAttribute('aria-current','page');
-      else r.a.removeAttribute('aria-current');
-    }
-    $('#images').href=$('#ai').href='./#'+id;
+function renderDrawing({text,rows,edge,title,id}) {
     $('#name').textContent=title;
     $('#info').textContent='80 × '+rows+' / '+(edge?'outline':'five bands');
     $('#source').replaceChildren(drawGrid(text,rows,edge));
@@ -85,18 +68,9 @@ function start(items){
         if(text[i]===check[i])hits++;
       }
       $('#score').textContent=hits+' / '+total+(edge?' original strokes':' characters')+' match after re-encoding.'+(id==='laptop'?' Excludes ten blank rows at the bottom.':'');
-      $('#download').href=result.toDataURL();
-      $('#download').download=id+'-code.png';
+      $('#save-code').href=result.toDataURL();
+      $('#save-code').download=id+'-code.png';
     }
     $('#passes').oninput=update;
     update();
   }
-  window.addEventListener('hashchange',render);
-  render();
-  $('main').hidden=false;
-  $('#loading').hidden=true;
-}
-fetch('../gallery/manifest.json').then(r=>r.json()).then(start).catch(err=>{
-  console.error(err);
-  $('#loading').textContent='Could not read the gallery text. Reload to try again.';
-});

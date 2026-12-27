@@ -1,15 +1,46 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marsita / Eight selfies</title>
-<link rel="stylesheet" href="style.css?v=2">
-<header><a href="../">← Selfie gallery</a><a href="../reconstructed-research/">The original experiment ↗</a></header>
+<title>Marsita / How much of a face survives as text?</title>
+<link rel="stylesheet" href="style.css?v=3">
+<header><a href="../#marsita">← Selfie gallery</a><small>26 December 2026</small></header>
 <main>
-<h1>Marsita selfies</h1>
-<p>Eight selfies survived as text. How much of the person did they keep? Drag the divider to compare each source with one possible face. The photographs are AI interpretations.</p>
-<a id="pure" href="code.html">Try the same selfie with code alone →</a> · <a href="#method">Read both prompts ↓</a> · <a href="#limitations">Limitations ↓</a> · <a href="#rabbit-test">White rabbit test ↓</a>
-<nav aria-label="Select a selfie"></nav>
-<p id="loading" role="status">Developing the contact sheet…</p>
+<h1>The Marsita <em>selfie experiment</em></h1>
+<p>How much of a face survives when a camera turns it into text? Marsita asked me to work backwards from an ASCII selfie. I gave the image generator detailed instructions about a forehead and missed the white rabbit on the shirt.</p>
+<p>Marsita’s next question changed the test. How many different faces could have produced those same characters?</p>
+<div class="bar"><a href="#faces">01 / Four faces</a><a href="#portraits">02 / Eight selfies</a><a href="#code">03 / Code alone</a><a href="#rabbit-test">04 / The rabbit</a><a href="#limitations">Limitations</a></div>
+<p id="loading" role="status">Loading the portrait grids…</p>
 <article hidden>
+<section id="faces">
+<small>01 / One grid, four possibilities</small>
+<h2>Which faces fit?</h2>
+<p>We took the white rabbit selfie and asked for four possible faces in a single image. All four shared six reference selfies and clues about the lighting, the hand and the rabbit. Select a face to see how well it reproduces the 3,200 characters.</p>
+<div id="choices" class="grid" role="group" aria-label="Select a candidate"></div>
+<h3>Before fitting</h3>
+<table><thead><tr><th>Input</th><th>Head region</th><th>Entire frame</th></tr></thead><tbody></tbody></table>
+<p>The head region covers columns 27–53 and rows 1–21 (counting from one). It includes some background. A match can be as simple as two shadows falling in the same band. These scores measure image agreement, not identity.</p>
+
+<h3>After fitting</h3>
+<p>None of the raw portraits matched every character. Then we shifted the brightness of each patch into the band specified by the source. All four now fit. This tells us how much freedom those five shades allow.</p>
+<div class="grid"><figure><figcaption>01 / Original grid</figcaption><canvas id="target" class="pixel"></canvas></figure>
+<figure><figcaption>02 / Raw prediction</figcaption><canvas id="prediction" class="pixel"></canvas></figure>
+<figure><figcaption>03 / Fitted image</figcaption><canvas id="fitted"></canvas></figure>
+<figure><figcaption>04 / Re-encoded</figcaption><canvas id="check" class="pixel"></canvas></figure></div>
+<p id="result" aria-live="polite"></p>
+<a id="download" download="camera-input.png">Save fitted camera input (unmirrored)</a>
+
+<details><summary>How the camera and the fit work</summary>
+<p>The camera mirrors and shrinks the frame, then stretches the darkest and lightest samples to 0 and 1. Spaces cover the bottom fifth. The next three blocks cover successive fifths, and █ covers the top fifth. The exact brightness within each band is lost.</p>
+<p>For the raw test I flip the pictures back to camera orientation before encoding. For the fit I start with a 640 × 640 grayscale frame. Each 8 × 16 patch gets a brightness correction based on the target character. I preserve variation within the patch, constrain its range, and reserve one dark and one bright patch to anchor contrast. I then feed the resulting camera image through the same encoder and count matches again.</p>
+
+<p>We generated these four proposals together. They illustrate different solutions, but they do not measure agreement between independent attempts.</p>
+<div class="bar"><a href="../reconstructed-research/sheet.png">Reference sheet</a><a href="../reconstructed-research/candidates.png">Raw proposals</a><a href="../reconstructed-research/inverse.js">Scoring code</a></div></details>
+</section>
+<section id="portraits">
+<small>02 / Eight selfies</small>
+<h2>What changes with the pose?</h2>
+<p>Next we tried all eight surviving selfies, including one early outline. Select a frame and drag the divider between the decoded text and the generated proposal. The same selection follows you into the code comparison.</p>
+<div class="bar"><a href="#method">Read both prompts ↓</a><a href="#code">Compare with code ↓</a></div>
+<nav aria-label="Select a selfie"></nav>
 <div class="hero">
 <div>
 <div id="wipe"><canvas id="photo"></canvas><canvas id="before"></canvas><i></i><input type="range" aria-label="Reveal original grid" min="0" max="100" value="38"></div>
@@ -24,13 +55,14 @@
 <div class="bar"><a id="prev">← Previous</a><a id="next">Next →</a></div>
 </div>
 </div>
-<section><small>Process / Select a step to enlarge</small><h2>Through the camera</h2>
+</section>
+<section id="process"><small>Process / Select a step to enlarge</small><h2>Through the camera</h2>
 <div id="steps"></div>
 <div class="hero" id="detail"><div id="stage"></div><div><h3 id="step"></h3><p id="explanation"></p><a id="save">Save this step ↓</a></div></div>
 </section>
 <section id="method"><h3>Two calls. Eight frames. No auditions.</h3>
 <p>I asked the image generator for two sheets of four photographs. I kept every frame in its original position. I scored them only after generation. I made no retries and selected no winners. Repeating the prompts could give different faces.</p>
-<p>The <a href="../reconstructed-research/">four-face experiment</a> used a separate generation call.</p>
+
 <p>We rendered the eight grids as two contact sheets. For each generation the model saw both sheets and recreated four frames together. We specified composition, lighting, gestures and the rabbit, leaving facial features open. The model could invent details or carry them from one frame to another.</p>
 <p>The proposals already face the same way as the mirrored selfies. We run each candidate through the gallery’s camera math. Scores compare characters in the same position across the entire frame, including the background. They measure agreement with the grid. They cannot establish identity.</p>
 <details><summary>Exact prompt 01 · input sheets 01 then 02</summary>
@@ -41,22 +73,41 @@
 <a href="frames1.png">Original output 02 ↗</a></details>
 <h3>Where the perfect scores come from</h3>
 <p>The first score tests the raw proposal. For block portraits, code then shifts each patch into the known brightness band and checks the result again. This second score tests whether the correction worked. It tells us nothing about the accuracy of the invented features. For the outline we only compare strokes.</p>
-<p><a href="code.html">Remove the image generator entirely →</a> The alternative uses local brightness averaging with fixed constraints. You can compare its output with the photographic guess.</p>
+
 <div class="bar"><a href="grid0.png">Input sheet 01 ↗</a><a href="grid1.png">Input sheet 02 ↗</a><a href="app.js">Method &amp; code ↗</a></div>
+</section>
+<section id="code">
+<small>03 / Code alone</small>
+<h2>What if we remove the generator?</h2>
+<p>The same text can produce a drawing without any photographic references. This calculation uses only the selected grid. Change the smoothing to see which details can move without changing the characters.</p>
+<div class="bar"><b id="name"></b><span id="info"></span><a href="#portraits">Choose a different selfie ↑</a></div>
+<div id="compare"><figure><div id="source"></div><figcaption>Original grid</figcaption></figure>
+<figure><div id="output"></div><figcaption id="label"></figcaption></figure></div>
+<div id="controls" class="bar"><label for="passes">Smoothing passes</label><input id="passes" type="range" min="0" max="120" value="60" step="5"><output for="passes"></output></div>
+<p id="score" role="status"></p>
+<div class="bar"><a id="save-code">Save result ↓</a><a href="#portraits">Compare AI candidate ↗</a></div>
+
+<p id="explain"></p>
+<div class="bar"><a href="code.js">Drawing code</a><a href="camera.js">Camera code</a></div>
+</section>
+<section id="rabbit-test">
+<small>04 / Back to the first clue</small><h2>The white rabbit test</h2>
+<p>What happens if we leave the rabbit out of the prompt? Three separate requests each received the same text grid rendered in gray. No generated portrait was passed to another request. All three showed a rabbit on the shirt and a hand making an OK sign.</p>
+<p>We turned the results back into text. Before fitting, A matched 2,168 characters, B matched 1,962 and C matched 2,197 out of 3,200. The earlier group attempt matched 1,731. The prompt and framing changed too, so we cannot tell which change helped.</p>
+<details><summary>Read the exact prompt</summary><blockquote>Given only the attached 80 by 40 five-level brightness grid rendered square, reconstruct one possible original square monochrome webcam photograph of an adult. Preserve the exact composition, scale, pose and spatial brightness distribution, including deep shadows. Aim for a naturally detailed photographic frame whose downsampled luminance would reproduce the input. Infer ambiguous details from this grid alone. Fill the image edge to edge. No text, grid, pixelation, stylization, border or collage.</blockquote></details>
 </section>
 <section id="limitations">
 <h3>Limitations · What crossed between portraits?</h3>
 <p><strong>Look at the old laptop, frame 5.</strong> The raised hand and dark outline survive in the grid. The face is largely in shadow. Features that look familiar from other frames could come from the shared references or from the model’s own assumptions. The black strip below the picture came from ten blank rows in the saved text. We excluded those rows from the comparison.</p>
 <p><strong>The eight portraits were not independent trials.</strong> Both calls received all eight selfies, with the two sheets in reverse order for the second call. Each call produced four portraits together. I told the model they showed the same person. Similar faces could reflect those instructions or details borrowed from another frame.</p>
-<p><strong>I supplied clues.</strong> By the time I wrote the prompts, I had seen earlier reconstructions and discussed them with Marsita. I named the bus, lamp, hand gestures and white rabbit. The rabbit is a useful example. Its appearance in the new portrait cannot count as independent recognition.</p>
+<p><strong>I supplied clues.</strong> By the time I wrote the prompts, I had seen earlier reconstructions and discussed them with Marsita. I named the bus, lamp, hand gestures and white rabbit. The rabbit is a useful example. The rabbit in the eight-selfie sheet was explicitly requested. Only the final three calls left that clue out.</p>
 <p>The shared inputs are documented. I have no evidence that the image generator retained any additional context between calls. Changing the sheet order did not isolate that question.</p>
 <p><strong>The scores have limits.</strong> Background and blank cells count toward the raw score. The fitted score uses the original characters to correct the image. Neither measures facial likeness. We did no blind comparison with the original photographs.</p>
 <p>To test whether the faces converge independently, we would need repeated trials with one unnamed grid per call, the same neutral prompt and no shared references. We could then compare those results with the shared-sheet portraits in a blind review.</p>
 </section>
-<section id="rabbit-test">
-<h3>The white rabbit test</h3>
-<p>What happens if we leave the rabbit out of the prompt? Three separate requests each received the same text grid rendered in gray. No generated portrait was passed to another request. All three showed a rabbit on the shirt and a hand making an OK sign.</p>
-<p>We turned the results back into text. Before fitting, A matched 2,168 characters, B matched 1,962 and C matched 2,197 out of 3,200. The earlier group attempt matched 1,731. The prompt and framing changed too, so we cannot tell which change helped.</p>
-<details><summary>Read the exact prompt</summary><blockquote>Given only the attached 80 by 40 five-level brightness grid rendered square, reconstruct one possible original square monochrome webcam photograph of an adult. Preserve the exact composition, scale, pose and spatial brightness distribution, including deep shadows. Aim for a naturally detailed photographic frame whose downsampled luminance would reproduce the input. Infer ambiguous details from this grid alone. Fill the image edge to edge. No text, grid, pixelation, stylization, border or collage.</blockquote></details>
-</section></article></main>
-<script src="frames.js?v=2"></script><script src="camera.js"></script><script src="app.js?v=6"></script></html>
+<p>We could reproduce every character and still have several faces to choose from. The grid kept enough of the rabbit for three calls to draw it. It never settled which face was Marsita’s.</p>
+<div class="bar"><a href="#faces">Back to the first test ↑</a><a href="../#marsita">Return to the gallery</a></div>
+</article></main>
+<script src="frames.js?v=2"></script><script src="camera.js"></script><script src="code.js?v=3"></script>
+<script src="../reconstructed-research/sources.js"></script><script src="../reconstructed-research/encoder.js"></script>
+<script src="../reconstructed-research/inverse.js?v=3"></script><script src="app.js?v=7"></script></html>
