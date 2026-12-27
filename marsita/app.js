@@ -130,8 +130,9 @@ function render(){
   $('#number').textContent='0'+(i+1)+' / 08   ·   80 × '+rows+'   ·   '+new Date(unix*1000).toISOString().slice(0,10);
   $('#title').textContent=title;
   $('#pure').href='code.html#'+id;
-  $('#original').textContent=who+' ↗';
-  $('#original').href='../#selfie-'+seed;
+  $('#original').textContent=who+' · Original text ↓';
+  $('#original').href='data:text/plain;charset=utf-8,'+encodeURIComponent(art);
+  $('#original').download=id+'.txt';
   $('#note').textContent=[
     'The lamp behind the head puts much of the face in a single dark band. The model had little to go on inside that shadow.',
     'The diagonal pose and the rows of seats give the scene its shape. The cap and scarf are guesses.',
