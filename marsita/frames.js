@@ -40,3 +40,13 @@ const marsitaFrames = [
     "seed": "046a99f9c4ee935dbc92b235e35c6c3b54d3b2be88a76dae6b41b96dd0b20d62"
   }
 ];
+
+// The old laptop submission has ten trailing blank rows. Keep the saved
+// text intact but exclude that padding from previews and comparison scores.
+function visibleRows(id, art) {
+  const lines = art.split('\n');
+  if (id === 'laptop' && lines.length === 40 && lines.slice(30).every(line => !line.trim())) {
+    return lines.slice(0,30);
+  }
+  return lines;
+}

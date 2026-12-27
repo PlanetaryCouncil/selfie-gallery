@@ -82,14 +82,12 @@ function render(){
   const found=marsitaFrames.findIndex(f=>'#'+f.id===location.hash);
   const i=found<0?0:found, {title,id,seed}=marsitaFrames[i];
   const {art,who,unix}=entries[i];
-  const lines=art.split('\n'),rows=lines.length,edge=id==='outline';
+  const lines=visibleRows(id,art),rows=lines.length,edge=id==='outline';
   const target=lines.map(line=>line.padEnd(80)).join('');
   const decoded=drawGrid(target,rows,edge);
   const image=tile(i), raw=canvas(640,rows*16);
-  // Letterboxed input tiles use the middle 75%. The laptop grid also
-  // carries ten actual blank rows at the bottom, kept for the score.
-  const laptop=id==='laptop';
-  const h=rows===30||laptop?480:640;
+  // The wide references occupied the middle 75% of their square tiles.
+  const h=rows===30?480:640;
   const ctx=raw.getContext('2d');
   ctx.fillStyle='black';
   ctx.fillRect(0,0,raw.width,raw.height);
@@ -138,7 +136,7 @@ function render(){
     'The diagonal pose and the rows of seats give the scene its shape. The cap and scarf are guesses.',
     'The first reconstruction missed the white rabbit. This time the prompt explicitly included it.',
     'A diagonal beam cuts across the bright background. The camera angle leaves the face in shadow.',
-    'The last ten rows are blank. We kept them for scoring and added the same black strip to the candidate. Those 800 cells are easy matches.',
+    'The saved grid has 40 rows. The last ten are blank. We now show and score the first 30, excluding 800 easy matches. The original download retains all 40 rows.',
     'The old camera recorded 30 rows. We cropped the generated square back to its wider 4:3 frame.',
     'This close-up fills almost the whole 4:3 frame. The hood is one interpretation of the dark area around the face.',
     'This early submission survives in the archive. We padded short lines with spaces for comparison and used the 41 surviving rows.'

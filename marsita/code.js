@@ -49,7 +49,7 @@ function trace(text,rows){
 function start(items){
   const records=marsitaFrames.map(({id,title,seed})=>{
     const {art}=items.find(item=>item.seed===seed);
-    const lines=art.split('\n'),rows=lines.length,edge=id==='outline';
+    const lines=visibleRows(id,art),rows=lines.length,edge=id==='outline';
     const text=lines.map(line=>line.padEnd(80)).join('');
     const grid=drawGrid(text,rows,edge),a=document.createElement('a');
     a.href='#'+id;a.title=title;a.setAttribute('aria-label',title);
@@ -84,7 +84,7 @@ function start(items){
         total++;
         if(text[i]===check[i])hits++;
       }
-      $('#score').textContent=hits+' / '+total+(edge?' original strokes':' characters')+' match after re-encoding.'+(id==='laptop'?' Includes 800 blank cells at the bottom.':'');
+      $('#score').textContent=hits+' / '+total+(edge?' original strokes':' characters')+' match after re-encoding.'+(id==='laptop'?' Excludes ten blank rows at the bottom.':'');
       $('#download').href=result.toDataURL();
       $('#download').download=id+'-code.png';
     }
