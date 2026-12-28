@@ -408,12 +408,15 @@ SHARED INVITATION END -->
   #lightbox .cap { text-align: center; color: var(--amber); margin-top: 14px; }
   .card .cap { padding: 6px 8px; color: var(--dim); border-top: 1px solid var(--border); }
   .card .cap b { color: var(--amber); font-weight: 600; }
-  .selfie-pair { display: contents; }
-  .generated-pane[hidden] { display: none; }
-  .generated-pane img { height: 150px; aspect-ratio: auto; object-fit: cover; }
+  .card .cap time { display: block; font-size: 10.5px; white-space: nowrap; }
+  /* Reveal swaps ASCII and image inside one card; both are 150px tall. */
+  .card.paired { position: relative; }
+  .generated-preview img { height: 150px; aspect-ratio: auto; object-fit: cover; }
   .card .generated-reveal { font-size: 9px; padding: 3px 6px; margin: 5px 0 0;
     letter-spacing: 0; }
-  .card .generated-status { font-size: 9px; margin: 3px 0 0; }
+  /* Laid over the picture, so a message never pushes the page down. */
+  .card .generated-status { position: absolute; top: 0; left: 0; right: 0;
+    font-size: 9px; margin: 0; padding: 4px 6px; background: #05080a; color: var(--amber); }
   .card .generated-status:empty { display: none; }
   .empty { color: var(--dim); padding: 20px 0; }
   footer { color: var(--dim); text-align: center; margin-top: 30px; line-height: 1.8; }
@@ -599,7 +602,7 @@ If this encounter intrigues you, you are welcome to use the hashtag #GlobalPeace
 
 </main>
 
-<script src="generated/reveal.js?v=compact-1"></script>
+<script src="generated/reveal.js?v=swap-1"></script>
 <script>
 // ─────────────── block timestamp ───────────────
 // One line on the gallery. Chains behind Read more. Same note under a shot.
@@ -1019,12 +1022,39 @@ bSubmit.onclick = async () => {
 const box = document.createElement('div');
 box.id = 'lightbox';
 document.body.appendChild(box);
-box.onclick = () => box.classList.remove('on');
+box.onclick = closeBox;
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') box.classList.remove('on');
+  if (e.key === 'Escape' && box.classList.contains('on')) closeBox();
 });
 
+// Every zoomed selfie has its own address: #selfie-<seed>. Opening one sets
+// it, Back or closing clears it, and loading it opens the same selfie.
+let shownItems = [];
 function openBox(it) {
+  if (it.seed) {
+    const hash = '#selfie-' + it.seed;
+    if (location.hash !== hash) history.pushState({zoom: true}, '', hash);
+  }
+  showBox(it);
+}
+function closeBox() {
+  box.classList.remove('on');
+  if (history.state && history.state.zoom) history.back();
+  else if (location.hash.startsWith('#selfie-')) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+}
+function syncBox() {
+  const hash = location.hash;
+  const it = hash.startsWith('#selfie-') && shownItems.find(x => '#selfie-' + x.seed === hash);
+  if (it) showBox(it);
+  else box.classList.remove('on');
+}
+window.addEventListener('popstate', syncBox);
+
+const isoTime = unix => new Date(unix * 1000).toISOString().replace('.000Z', 'Z');
+
+function showBox(it) {
   box.innerHTML = '';
   if (it.kind === 'ascii') {
     const pre = document.createElement('pre');
@@ -1040,6 +1070,7 @@ function openBox(it) {
   // Every part optional: a face can land before its stamp is written, and a
   // missing field must read as absent, not as the word "undefined".
   cap.textContent = [it.who || 'anonymous',
+                     it.unix ? isoTime(it.unix) : null,
                      it.unix ? 'unix ' + it.unix : null,
                      it.btc ? 'btc ' + it.btc : null].filter(Boolean).join('  ·  ');
   box.appendChild(cap);
@@ -1052,16 +1083,19 @@ const gal = document.getElementById('gallery');
 const galEmpty = document.getElementById('galEmpty');
 
 // live faces from the board carry {who, art, kind, stamp:{unix,btc...}};
-// flatten the stamp so a card can read it like a seeded entry.
+// flatten the stamp so a card can read it like a seeded entry. Agents mostly
+// post without a stamp, so fall back to ts, the time the wall received it.
 function normalise(it) {
-  if (it.stamp) {
+  if (it.stamp || it.ts) {
+    const stamp = it.stamp || {};
+    const received = Math.floor(Date.parse(it.ts) / 1000);
     return {
       kind: it.kind || 'ascii',
       who: it.who,
       seed: it.seed,
       art: it.art,
-      unix: it.stamp.unix,
-      btc: it.stamp.btc && it.stamp.btc.height,
+      unix: stamp.unix || received || undefined,
+      btc: stamp.btc && stamp.btc.height,
     };
   }
   return it;
@@ -1113,35 +1147,42 @@ function renderGallery(items, portraits = {}) {
     cap.innerHTML = '<b></b><br><span></span>';
     cap.querySelector('b').textContent = it.who || 'anonymous';
     cap.querySelector('span').textContent =
-      it.note || [it.btc ? 'BTC ' + it.btc : null,
-                  it.unix ? 'unix ' + it.unix : null].filter(Boolean).join(' · ');
+      [it.note, it.btc ? 'BTC ' + it.btc : null].filter(Boolean).join(' · ');
+    if (it.unix) {
+      const time = document.createElement('time');
+      time.dateTime = time.textContent = isoTime(it.unix);
+      time.title = 'unix ' + it.unix;
+      cap.querySelector('br').after(time, ' ');
+    }
     card.appendChild(cap);
     if (portrait) {
-      const pair = document.createElement('div');
-      pair.className = 'selfie-pair'; pair.id = 'selfie-' + it.seed;
-      pair.dataset.generatedSrc = portrait.src;
-      pair.dataset.generatedAlt = portrait.alt || it.who;
-      const full = document.createElement('div');
-      full.className = 'card generated-pane'; full.hidden = true;
+      card.classList.add('paired'); card.id = 'selfie-' + it.seed;
+      card.dataset.generatedSrc = portrait.src;
+      card.dataset.generatedAlt = portrait.alt || it.who;
+      const ascii = card.querySelector('pre');
       const preview = document.createElement('div');
-      preview.className = 'generated-preview'; full.appendChild(preview);
-      const fullCap = document.createElement('div'); fullCap.className = 'cap';
-      const name = document.createElement('b'); name.textContent = it.who || 'anonymous';
-      const mode = document.createElement('div'); mode.textContent = 'fully fledged · secure ultra';
-      fullCap.append(name, mode); full.appendChild(fullCap);
+      preview.className = 'generated-preview'; preview.hidden = true;
+      ascii.after(preview);
       const button = document.createElement('button');
       button.className = 'generated-reveal'; button.type = 'button';
       button.textContent = 'Reveal'; button.title = 'Fully fledged · secure ultra';
       button.addEventListener('click', event => event.stopPropagation());
       const status = document.createElement('p'); status.className = 'generated-status';
       status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
-      cap.append(document.createElement('br'), button, status);
-      pair.append(card, full);
-      attachPortraitReveal(pair, image => {
-        image.addEventListener('load', () => { full.hidden = false; });
-        image.onclick = () => openBox({kind: 'photo', url: image.src, who: it.who});
+      cap.append(document.createElement('br'), button);
+      card.append(status);
+      attachPortraitReveal(card, image => {
+        const swap = () => {
+          preview.hidden = !preview.hidden;
+          ascii.hidden = !preview.hidden;
+          button.textContent = preview.hidden ? 'Show image' : 'Show ASCII';
+        };
+        button.addEventListener('click', swap);
+        card.onclick = () => openBox(preview.hidden ? it
+          : {...it, kind: 'photo', url: image.src});
+        swap();
       });
-      pairedCards.set(it.seed, pair); gal.appendChild(pair);
+      pairedCards.set(it.seed, card); gal.appendChild(card);
     } else {
       if (it.seed) card.id = 'selfie-' + it.seed;
       gal.appendChild(card);
@@ -1179,6 +1220,8 @@ function loadGallery() {
     const target = location.hash.slice(1);
     const firstMatch = target.startsWith('selfie-') && !document.getElementById(target);
     renderGallery(items, portraits);
+    shownItems = items;
+    if (!box.classList.contains('on')) syncBox();
     if (firstMatch) document.getElementById(target)?.scrollIntoView({block: 'center'});
   };
   // Seeds first so the board hanging on Tailscale cannot blank the gallery.

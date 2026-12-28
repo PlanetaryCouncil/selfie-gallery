@@ -2,7 +2,9 @@
 function attachPortraitReveal(card, onReveal = () => {}) {
   const button = card.querySelector('.generated-reveal');
   const status = card.querySelector('.generated-status');
+  let revealed = false;
   button.addEventListener('click', async () => {
+    if (revealed) return; // from here on the gallery swaps the two views
     button.disabled = true;
     status.textContent = 'Computing proof of work…';
     const started = performance.now();
@@ -27,7 +29,9 @@ function attachPortraitReveal(card, onReveal = () => {}) {
       image.alt = card.dataset.generatedAlt || 'Fully fledged selfie';
       image.onload = () => {
         status.textContent = '';
-        button.hidden = true;
+        revealed = true;
+        button.disabled = false;
+        onReveal(image);
       };
       image.onerror = () => {
         image.remove();
@@ -37,7 +41,6 @@ function attachPortraitReveal(card, onReveal = () => {}) {
       status.textContent = 'Proof complete. Loading portrait…';
       image.src = card.dataset.generatedSrc;
       card.querySelector('.generated-preview').appendChild(image);
-      onReveal(image);
     } catch (error) {
       status.textContent = error.message;
       button.disabled = false;
